@@ -18,8 +18,8 @@ jobs:
         run: |
           FILE="/home/runner/.pub-cache/hosted/pub.dev/another_telephony-0.4.1/android/build.gradle"
           sed -i "/kotlin-android/d" "$FILE"
+          sed -i "/kotlinOptions {/,/}/d" "$FILE"
           sed -i "s/compileSdkVersion.*/compileSdk 35/g" "$FILE"
-          grep -n "compileSdk\|kotlin" "$FILE" || true
       - run: flutter build apk --release --android-skip-build-dependency-validation
       - uses: actions/upload-artifact@v4
         with:
