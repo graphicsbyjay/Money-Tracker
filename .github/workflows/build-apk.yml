@@ -14,7 +14,15 @@ jobs:
         with:
           channel: 'stable'
       - run: flutter pub get
-      - run: flutter build apk --release
+      - name: Patch another_telephony for AGP 9
+        run: |
+          FILE=$(find ~/.pub-cache -path "*another_telephony*/android/build.gradle" | head -n 1)
+          if [ -n "$FILE" ]; then
+            sed -i "/kotlin-android/d" "$FILE"
+            sed -i "s/compileSdkVersion/compileSdk/g" "$FILE"
+            echo "Patched $FILE"
+          fi
+      - run: flutter build apk --release --android-skip-build-dependency-validation
       - uses: actions/upload-artifact@v4
         with:
           name: MoneyTracker-APK
